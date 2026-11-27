@@ -1,0 +1,5 @@
+{
+  "drone.motor": {
+    "sounds": [{"name": "altherra:drone_motor", "stream": false, "attenuation_distance": 32}]
+  }
+}

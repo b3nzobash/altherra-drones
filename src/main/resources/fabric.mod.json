@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "altherra-drones",
+  "version": "${version}",
+  "name": "Altherra Drones",
+  "description": "FPV-дрони сервера Altherra на клієнті: 3D-модель (звичайний і з ТНТ), звук моторів, екранна інформація як у FPV-окулярах, плавна камера з дрона. Сам політ — на сервері Altherra.",
+  "authors": ["Altherra"],
+  "contact": {
+    "homepage": "https://altherra.com.ua",
+    "sources": "https://github.com/b3nzobash/altherra-drones",
+    "issues": "https://github.com/b3nzobash/altherra-drones/issues"
+  },
+  "license": "GPL-3.0-only",
+  "icon": "assets/altherra-drones/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["ua.altherra.drones.AltherraDrones"]
+  },
+  "mixins": ["altherra-drones.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
