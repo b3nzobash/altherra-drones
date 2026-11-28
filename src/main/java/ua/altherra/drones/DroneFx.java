@@ -39,7 +39,7 @@ final class DroneFx {
 			}
 			playing.values().removeIf(AbstractTickableSoundInstance::isStopped);
 			for (Entity e : mc.level.entitiesForRendering()) {
-				if (DroneClient.isDrone(e) && !playing.containsKey(e.getId())) {
+				if (DroneClient.isFlying(e) && !playing.containsKey(e.getId())) {
 					Motor m = new Motor(e);
 					playing.put(e.getId(), m);
 					mc.getSoundManager().play(m);

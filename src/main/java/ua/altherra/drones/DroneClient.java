@@ -48,11 +48,11 @@ final class DroneClient {
 		ItemStack s = new ItemStack(Items.BREEZE_ROD);
 		s.set(DataComponents.CUSTOM_NAME, Component.literal(tnt ? "FPV-дрон з ТНТ" : "FPV-дрон").withStyle(s1 -> s1.withItalic(false).withColor(tnt ? ChatFormatting.RED : ChatFormatting.AQUA)));
 		s.set(DataComponents.LORE, new ItemLore(tnt
-				? List.of(line("ПКМ — запустити, мишею й WASD — керувати", ChatFormatting.GRAY),
+				? List.of(line("ПКМ по блоку — поставити, ПКМ по дрону — злетіти", ChatFormatting.GRAY),
 						line("Shift — підірвати. Вибухає й від удару", ChatFormatting.GRAY),
 						line("Над захищеним містом не руйнує блоків", ChatFormatting.DARK_GRAY))
-				: List.of(line("ПКМ — запустити, мишею й WASD — керувати", ChatFormatting.GRAY),
-						line("Пробіл — вгору, Ctrl — швидше, Shift — повернутися", ChatFormatting.GRAY),
+				: List.of(line("ПКМ по блоку — поставити, ПКМ по дрону — злетіти", ChatFormatting.GRAY),
+						line("ЛКМ по дрону — забрати. Shift у польоті — сісти", ChatFormatting.GRAY),
 						line("Літає 90 с і до 64 блоків від тебе", ChatFormatting.DARK_GRAY))));
 		s.set(DataComponents.MAX_STACK_SIZE, 1);
 		s.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
@@ -65,6 +65,16 @@ final class DroneClient {
 
 	private static Component line(String text, ChatFormatting color) {
 		return Component.literal(text).withStyle(st -> st.withItalic(false).withColor(color));
+	}
+
+	/** Дрон, що летить (поставлений на землю сервер позначає станом «idle» — він не дзижчить). */
+	static boolean isFlying(Entity e) {
+		if (!isDrone(e)) return false;
+		var data = ((Display.ItemDisplay) e).getItemStack().get(DataComponents.CUSTOM_DATA);
+		if (data == null) return true;
+		CompoundTag idle = new CompoundTag();
+		idle.putString("altherra_drone_state", "idle");
+		return !data.matchedBy(idle);
 	}
 
 	/** Чи це дрон Altherra (сервер показує його як предметний дисплей з моделлю altherra:fpv_drone…). */
