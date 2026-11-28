@@ -99,12 +99,12 @@
    "from": [
     3,
     7,
-    0
+    16
    ],
    "to": [
     13,
     9,
-    6
+    23
    ],
    "faces": {
     "north": {
@@ -415,12 +415,12 @@
     }
    },
    "rotation": {
-    "angle": -45,
+    "angle": 45,
     "axis": "x",
     "origin": [
      8,
      8,
-     2
+     22
     ]
    }
   },
@@ -428,25 +428,25 @@
    "from": [
     3.0,
     8.5,
-    22
+    1.8
    ],
    "to": [
     7.25,
     12.5,
-    22.2
+    2
    ],
    "faces": {
-    "south": {
+    "north": {
      "texture": "#dark"
     }
    },
    "rotation": {
-    "angle": -45,
+    "angle": 45,
     "axis": "x",
     "origin": [
      8,
      8,
-     2
+     22
     ]
    }
   },
@@ -482,12 +482,12 @@
     }
    },
    "rotation": {
-    "angle": -45,
+    "angle": 45,
     "axis": "x",
     "origin": [
      8,
      8,
-     2
+     22
     ]
    }
   },
@@ -495,25 +495,25 @@
    "from": [
     3.0,
     13.75,
-    22
+    1.8
    ],
    "to": [
     7.25,
     17.75,
-    22.2
+    2
    ],
    "faces": {
-    "south": {
+    "north": {
      "texture": "#dark"
     }
    },
    "rotation": {
-    "angle": -45,
+    "angle": 45,
     "axis": "x",
     "origin": [
      8,
      8,
-     2
+     22
     ]
    }
   },
@@ -549,12 +549,12 @@
     }
    },
    "rotation": {
-    "angle": -45,
+    "angle": 45,
     "axis": "x",
     "origin": [
      8,
      8,
-     2
+     22
     ]
    }
   },
@@ -562,25 +562,25 @@
    "from": [
     8.75,
     8.5,
-    22
+    1.8
    ],
    "to": [
     13.0,
     12.5,
-    22.2
+    2
    ],
    "faces": {
-    "south": {
+    "north": {
      "texture": "#dark"
     }
    },
    "rotation": {
-    "angle": -45,
+    "angle": 45,
     "axis": "x",
     "origin": [
      8,
      8,
-     2
+     22
     ]
    }
   },
@@ -616,12 +616,12 @@
     }
    },
    "rotation": {
-    "angle": -45,
+    "angle": 45,
     "axis": "x",
     "origin": [
      8,
      8,
-     2
+     22
     ]
    }
   },
@@ -629,25 +629,25 @@
    "from": [
     8.75,
     13.75,
-    22
+    1.8
    ],
    "to": [
     13.0,
     17.75,
-    22.2
+    2
    ],
    "faces": {
-    "south": {
+    "north": {
      "texture": "#dark"
     }
    },
    "rotation": {
-    "angle": -45,
+    "angle": 45,
     "axis": "x",
     "origin": [
      8,
      8,
-     2
+     22
     ]
    }
   }

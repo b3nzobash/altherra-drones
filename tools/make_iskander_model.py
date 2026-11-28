@@ -119,17 +119,67 @@ def patriot():
         cube([2, 4, -8], [14, 7, 24], "olive"),                 # рама
         cube([2, 7, -8], [14, 14, -2], "olive"),                # кабіна
         cube([3, 9.5, -8.3], [13, 13, -8], "glass", faces=("north",)),
-        cube([3, 7, 0], [13, 9, 6], "gray"),                    # поворотна опора
+        cube([3, 7, 16], [13, 9, 23], "gray"),                  # поворотна опора
     ]
     for z in (-6, 2, 14, 20):
         els.append(cube([0, 0, z], [2, 4, z + 4], "dark"))
         els.append(cube([14, 0, z], [16, 4, z + 4], "dark"))
-    rot = {"angle": -45, "axis": "x", "origin": [8, 8, 2]}     # корма контейнерів піднята
+    rot = {"angle": 45, "axis": "x", "origin": [8, 8, 22]}     # залп — уперед над кабіною
     for x0 in (2.5, 8.25):                                      # 2×2 контейнери
         for y0 in (8, 13.25):
             els.append(cube([x0, y0, 2], [x0 + 5.25, y0 + 5, 22], "lime", rotation=rot))
-            els.append(cube([x0 + 0.5, y0 + 0.5, 22], [x0 + 4.75, y0 + 4.5, 22.2], "dark", rotation=rot, faces=("south",)))
+            els.append(cube([x0 + 0.5, y0 + 0.5, 1.8], [x0 + 4.75, y0 + 4.5, 2], "dark", rotation=rot, faces=("north",)))
     return els
+
+
+def pac3():
+    """Ракета-перехоплювач (предмет) вздовж Z, ніс на північ."""
+    return [
+        cube([6.5, 6.5, -10], [9.5, 9.5, 18], "white"),
+        cube([7, 7, -13], [9, 9, -10], "white"),
+        cube([7.5, 7.5, -14], [8.5, 8.5, -13], "dark"),
+        cube([6.45, 6.45, -6], [9.55, 9.55, -5], "red"),
+        cube([4, 7.6, 13], [12, 8.4, 18], "gray"),
+        cube([7.6, 4, 13], [8.4, 12, 18], "gray"),
+    ]
+
+
+def javelin_tube():
+    """Труба Javelin з блоком наведення (CLU) збоку. Вздовж Z, перед — на північ."""
+    return [
+        cube([6, 6, -10], [10, 10, 26], "olive"),               # труба
+        cube([5.5, 5.5, -11], [10.5, 10.5, -9], "dark"),        # передній ковпак
+        cube([5.5, 5.5, 25], [10.5, 10.5, 27], "dark"),         # задній ковпак
+        cube([10, 5, 2], [15, 11, 10], "gray"),                 # блок наведення
+        cube([10.5, 7, 1.6], [14.5, 10, 2], "glass", faces=("north",)),
+        cube([11, 5.5, 10], [14, 9.5, 12], "dark"),             # окуляр
+        cube([7, 3, 4], [9, 6, 8], "dark"),                     # руків'я
+        cube([7.5, 10, 18], [8.5, 11.5, 20], "dark"),           # ремінь
+    ]
+
+
+def javelin_missile():
+    """Ракета Javelin у польоті: вздовж Z, ніс на північ."""
+    return [
+        cube([6.75, 6.75, -6], [9.25, 9.25, 12], "olive"),
+        cube([7.1, 7.1, -8], [8.9, 8.9, -6], "dark"),
+        cube([4.5, 7.7, -2], [11.5, 8.3, 2], "gray"),           # передні крильця
+        cube([7.7, 4.5, -2], [8.3, 11.5, 2], "gray"),
+        cube([4, 7.7, 9], [12, 8.3, 12], "gray"),               # хвостові
+        cube([7.7, 4, 9], [8.3, 12, 12], "gray"),
+        cube([7.25, 7.25, 12], [8.75, 8.75, 13], "dark"),
+    ]
+
+
+DISPLAY_TUBE = {
+    "gui": {"rotation": [30, 135, 0], "scale": [0.55, 0.55, 0.55]},
+    "ground": {"translation": [0, 2, 0], "scale": [0.4, 0.4, 0.4]},
+    "fixed": {"rotation": [0, 90, 0], "scale": [0.6, 0.6, 0.6]},
+    "thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 6, 2], "scale": [0.6, 0.6, 0.6]},
+    "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 6, 2], "scale": [0.6, 0.6, 0.6]},
+    "firstperson_righthand": {"rotation": [0, 0, 0], "translation": [-4, 2, -2], "scale": [0.6, 0.6, 0.6]},
+    "firstperson_lefthand": {"rotation": [0, 0, 0], "translation": [4, 2, -2], "scale": [0.6, 0.6, 0.6]},
+}
 
 
 DISPLAY_TRUCK = {
@@ -159,6 +209,9 @@ models = {
     "neptune_missile": (neptune(), DISPLAY_MISSILE),
     "ad_gepard": (gepard(), DISPLAY_TRUCK),
     "ad_patriot": (patriot(), DISPLAY_TRUCK),
+    "patriot_missile": (pac3(), DISPLAY_MISSILE),
+    "javelin": (javelin_tube(), DISPLAY_TUBE),
+    "javelin_missile": (javelin_missile(), DISPLAY_MISSILE),
 }
 os.makedirs(f"{ASSETS}/models/item", exist_ok=True)
 os.makedirs(f"{ASSETS}/items", exist_ok=True)

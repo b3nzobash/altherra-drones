@@ -63,7 +63,13 @@ final class DroneClient {
 				item("ad_gepard", "ППО «Гепард»", ChatFormatting.AQUA, "altherra:ad_gepard",
 						List.of("Рівень 1: збиває крилаті ракети («Нептун»)", "Прикриває 110 блоків навколо", "ПКМ по блоку — поставити, ЛКМ — забрати")),
 				item("ad_patriot", "ППО «Patriot»", ChatFormatting.AQUA, "altherra:ad_patriot",
-						List.of("Рівень 2: збиває балістичні («Іскандер») і крилаті ракети", "Прикриває 220 блоків навколо", "ПКМ по блоку — поставити, ЛКМ — забрати")));
+						List.of("Рівень 2: збиває балістичні («Іскандер») і крилаті ракети", "Прикриває 220 блоків навколо",
+								"Магазин: 4 ракети PAC-3 (ПКМ ракетою — зарядити)", "ПКМ по блоку — поставити, ЛКМ — забрати")),
+				item("patriot_missile", "Ракета-перехоплювач PAC-3", ChatFormatting.AQUA, "altherra:patriot_missile",
+						List.of("Боєкомплект для ППО «Patriot»", "ПКМ по комплексу — зарядити (до 4)")),
+				item("javelin", "Javelin", ChatFormatting.GOLD, "altherra:javelin",
+						List.of("Режим: самонаведення", "ПКМ і тримай приціл на цілі 1,5 с (до 250 блоків)", "Shift+ПКМ — змінити режим",
+								"Атака згори. Знищує установки, ППО й дрони")));
 	}
 
 	private static ItemStack item(String kind, String name, ChatFormatting color, String model, List<String> lore) {
