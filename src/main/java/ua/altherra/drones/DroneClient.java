@@ -68,8 +68,15 @@ final class DroneClient {
 				item("patriot_missile", "Ракета-перехоплювач PAC-3", ChatFormatting.AQUA, "altherra:patriot_missile",
 						List.of("Боєкомплект для ППО «Patriot»", "ПКМ по комплексу — зарядити (до 4)")),
 				aimable(item("javelin", "Javelin", ChatFormatting.GOLD, "altherra:javelin",
-						List.of("Режим: самонаведення", "Затисни ПКМ і тримай приціл на цілі 1,5 с (до 250 блоків)", "Shift+ПКМ — змінити режим",
-								"Атака згори. Знищує установки, ППО й дрони"))));
+						List.of("Режим: самонаведення", "Затисни ПКМ — навести, ЛКМ — пуск, коли ціль захоплено", "Shift+ПКМ — змінити режим",
+								"Потрібні ракети Javelin, перезарядка 4 с", "Атака згори. Знищує установки, ППО й дрони"))),
+				stackable(item("javelin_ammo", "Ракета Javelin", ChatFormatting.GOLD, "altherra:javelin_missile",
+						List.of("Боєкомплект для Javelin", "Пускова бере її з інвентаря сама")), 4));
+	}
+
+	private static ItemStack stackable(ItemStack s, int max) {
+		s.set(DataComponents.MAX_STACK_SIZE, max);
+		return s;
 	}
 
 	/** Javelin піднімається до плеча, поки тримаєш ПКМ (як на сервері — Javelin.ensureAimable). */

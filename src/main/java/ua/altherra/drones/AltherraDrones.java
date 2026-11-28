@@ -9,5 +9,6 @@ public final class AltherraDrones implements ClientModInitializer {
 		DroneClient.register();
 		DroneFx.register();
 		JavelinFx.register();
+		JavelinNet.register();
 	}
 }

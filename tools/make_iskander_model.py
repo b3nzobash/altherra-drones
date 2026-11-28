@@ -171,24 +171,29 @@ def javelin_missile():
     ]
 
 
+# Труба Javelin довга (38 пікселів), тож масштаб малий: інакше в руці вона дістає до самої камери.
+# Перша особа: гра ставить предмет у правий нижній кут (0.56, −0.52, −0.72) і центрує модель; ніс труби (північ) — уперед.
+# Третя особа: «уперед від долоні» — це вісь Y предмета (тому ванільна підзорна труба змодельована вздовж Y).
+# Поворот [90, 0, 0] кладе нашу трубу (вздовж Z) так само, як підзорну, а зсув [0, −2, 0] — як у неї.
 DISPLAY_TUBE = {
-    "gui": {"rotation": [30, 135, 0], "scale": [0.55, 0.55, 0.55]},
-    "ground": {"translation": [0, 2, 0], "scale": [0.4, 0.4, 0.4]},
-    "fixed": {"rotation": [0, 90, 0], "scale": [0.6, 0.6, 0.6]},
-    "thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 6, 2], "scale": [0.6, 0.6, 0.6]},
-    "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 6, 2], "scale": [0.6, 0.6, 0.6]},
-    "firstperson_righthand": {"rotation": [0, 0, 0], "translation": [-4, 2, -2], "scale": [0.6, 0.6, 0.6]},
-    "firstperson_lefthand": {"rotation": [0, 0, 0], "translation": [4, 2, -2], "scale": [0.6, 0.6, 0.6]},
+    "gui": {"rotation": [30, 135, 0], "scale": [0.42, 0.42, 0.42]},
+    "ground": {"translation": [0, 2, 0], "scale": [0.3, 0.3, 0.3]},
+    "fixed": {"rotation": [0, 90, 0], "scale": [0.45, 0.45, 0.45]},
+    "thirdperson_righthand": {"rotation": [90, 0, 0], "translation": [0, -2, 0], "scale": [0.45, 0.45, 0.45]},
+    "thirdperson_lefthand": {"rotation": [90, 0, 0], "translation": [0, -2, 0], "scale": [0.45, 0.45, 0.45]},
+    "firstperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.3, 0.3, 0.3]},
+    "firstperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.3, 0.3, 0.3]},
 }
 
 
 # Javelin у прицілі (затиснуто ПКМ): труба на плечі, ближче до центру й вище — «готове положення».
 DISPLAY_TUBE_AIM = dict(DISPLAY_TUBE)
 DISPLAY_TUBE_AIM.update({
-    "firstperson_righthand": {"rotation": [0, 0, 0], "translation": [-7, 7, 1], "scale": [0.65, 0.65, 0.65]},
-    "firstperson_lefthand": {"rotation": [0, 0, 0], "translation": [7, 7, 1], "scale": [0.65, 0.65, 0.65]},
-    "thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 8, 4], "scale": [0.6, 0.6, 0.6]},
-    "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 8, 4], "scale": [0.6, 0.6, 0.6]},
+    # на плечі: правіше від центру, трохи нижче очей, кінець труби — перед камерою, а не за нею
+    "firstperson_righthand": {"rotation": [0, 0, 0], "translation": [-4, 6, 0], "scale": [0.34, 0.34, 0.34]},
+    "firstperson_lefthand": {"rotation": [0, 0, 0], "translation": [4, 6, 0], "scale": [0.34, 0.34, 0.34]},
+    "thirdperson_righthand": {"rotation": [90, 0, 0], "translation": [0, -2, 0], "scale": [0.45, 0.45, 0.45]},
+    "thirdperson_lefthand": {"rotation": [90, 0, 0], "translation": [0, -2, 0], "scale": [0.45, 0.45, 0.45]},
 })
 
 

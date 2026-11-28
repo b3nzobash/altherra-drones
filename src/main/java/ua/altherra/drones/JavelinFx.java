@@ -14,7 +14,8 @@ import net.minecraft.world.item.component.CustomData;
 
 /**
  * Приціл Javelin: поки тримаєш ПКМ у режимі самонаведення — зелена картинка тепловізора, рамка захоплення з хрестиком
- * (блимає, поки триває захоплення, і горить суцільно, коли ціль захоплено) і наближення (див. AbstractClientPlayerMixin).
+ * (блимає, поки триває захоплення, і горить суцільно, коли ціль захоплено — тоді ЛКМ, пуск) і наближення (див. AbstractClientPlayerMixin).
+ * Стан захоплення приходить із сервера (JavelinNet); зі старим сервером — оцінка за часом утримання ПКМ.
  */
 public final class JavelinFx {
 	/** Скільки тіків триває захоплення на сервері (Javelin.LOCK_TICKS). */
@@ -54,7 +55,17 @@ public final class JavelinFx {
 		int w = g.guiWidth(), h = g.guiHeight();
 		int cx = w / 2, cy = h / 2;
 		int t = mc.player.getTicksUsingItem();
-		boolean locked = t >= LOCK_TICKS;
+		double k;
+		boolean locked;
+		boolean searching = false;
+		if (JavelinNet.serverSupported()) {
+			locked = JavelinNet.state == 2;
+			searching = JavelinNet.state == 0;
+			k = locked ? 1 : JavelinNet.progress;
+		} else {
+			locked = t >= LOCK_TICKS;
+			k = Math.min(1, t / (double) LOCK_TICKS);
+		}
 		int green = 0xFF3CFF5A;
 		int dim = 0x993CFF5A;
 
@@ -79,9 +90,8 @@ public final class JavelinFx {
 		g.fill(cx - 1, cy - 1, cx + 2, cy + 2, green);
 
 		// Рамка захоплення: стискається під час захоплення, блимає; захоплено — суцільна й товстіша.
-		double k = Math.min(1, t / (double) LOCK_TICKS);
 		int half = (int) (34 - 14 * k);
-		boolean show = locked || (t / 3) % 2 == 0;
+		boolean show = !searching && (locked || (t / 3) % 2 == 0);
 		if (show) {
 			int th = locked ? 2 : 1;
 			frame(g, cx - half, cy - half * 3 / 4, cx + half, cy + half * 3 / 4, th, green);
@@ -96,7 +106,7 @@ public final class JavelinFx {
 		var font = mc.font;
 		String top = "JAVELIN  ·  TOP ATTACK";
 		g.text(font, top, cx - font.width(top) / 2, cy - by - 14, green, false);
-		String status = locked ? "ЦІЛЬ ЗАХОПЛЕНО" : "ЗАХОПЛЕННЯ " + (int) (k * 100) + "%";
+		String status = searching ? "НАВЕДИ НА ЦІЛЬ" : locked ? "ЦІЛЬ ЗАХОПЛЕНО — ЛКМ, ПУСК" : "ЗАХОПЛЕННЯ " + (int) (k * 100) + "%";
 		g.text(font, status, cx - font.width(status) / 2, cy + by + 6, locked ? 0xFFFFFFFF : green, false);
 	}
 
