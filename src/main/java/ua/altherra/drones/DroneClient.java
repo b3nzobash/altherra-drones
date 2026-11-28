@@ -47,7 +47,7 @@ final class DroneClient {
 				.orElse(false);
 	}
 
-	/** Предмети комплексу — ті самі, що дають рецепти на сервері (data/altherra/recipe/iskander_*.json). */
+	/** Ракетна техніка й ППО — ті самі предмети, що дають рецепти на сервері (data/altherra/recipe/iskander_*, neptune_*, ad_*.json). */
 	static List<ItemStack> iskanderItems() {
 		String part = "Частина пускової установки «Іскандер»";
 		return List.of(
@@ -55,9 +55,15 @@ final class DroneClient {
 				item("iskander_rail", "Пускова рама", ChatFormatting.GOLD, "minecraft:piston", List.of(part)),
 				item("iskander_guidance", "Блок наведення", ChatFormatting.GOLD, "minecraft:recovery_compass", List.of(part)),
 				item("iskander_launcher", "Пускова установка «Іскандер»", ChatFormatting.RED, "altherra:iskander_launcher",
-						List.of("ПКМ по блоку — поставити", "ПКМ ракетою — зарядити, ПКМ — ввести ціль", "ЛКМ — забрати")),
+						List.of("ПКМ по блоку — поставити", "ПКМ ракетою («Іскандер» чи «Нептун») — зарядити", "ПКМ — ввести ціль, ЛКМ — забрати")),
 				item("iskander_missile", "Ракета «Іскандер»", ChatFormatting.RED, "altherra:iskander_missile",
-						List.of("Заряджається в пускову установку", "Дальність 30–1500 блоків")));
+						List.of("Заряджається в пускову установку", "Дальність 30–1500 блоків", "Збиває лише ППО 2-го рівня")),
+				item("neptune_missile", "Крилата ракета «Нептун»", ChatFormatting.RED, "altherra:neptune_missile",
+						List.of("Заряджається в пускову установку", "Летить низько над рельєфом і пікірує на ціль", "Дальність 30–2500 блоків", "Збивають обидва рівні ППО")),
+				item("ad_gepard", "ППО «Гепард»", ChatFormatting.AQUA, "altherra:ad_gepard",
+						List.of("Рівень 1: збиває крилаті ракети («Нептун»)", "Прикриває 110 блоків навколо", "ПКМ по блоку — поставити, ЛКМ — забрати")),
+				item("ad_patriot", "ППО «Patriot»", ChatFormatting.AQUA, "altherra:ad_patriot",
+						List.of("Рівень 2: збиває балістичні («Іскандер») і крилаті ракети", "Прикриває 220 блоків навколо", "ПКМ по блоку — поставити, ЛКМ — забрати")));
 	}
 
 	private static ItemStack item(String kind, String name, ChatFormatting color, String model, List<String> lore) {
@@ -82,7 +88,7 @@ final class DroneClient {
 						line("Над захищеним містом не руйнує блоків", ChatFormatting.DARK_GRAY))
 				: List.of(line("ПКМ по блоку — поставити, ПКМ по дрону — злетіти", ChatFormatting.GRAY),
 						line("ЛКМ по дрону — забрати. Shift у польоті — сісти", ChatFormatting.GRAY),
-						line("Літає 90 с і до 64 блоків від тебе", ChatFormatting.DARK_GRAY))));
+						line("Літає 90 с і до ~190 блоків від тебе", ChatFormatting.DARK_GRAY))));
 		s.set(DataComponents.MAX_STACK_SIZE, 1);
 		s.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
 		CompoundTag tag = new CompoundTag();

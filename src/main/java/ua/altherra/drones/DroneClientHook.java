@@ -11,9 +11,13 @@ public final class DroneClientHook {
 		return DroneClient.isDrone(e);
 	}
 
-	/** Модель свого дрона, яку пілот не має бачити: дрон поруч із камерою, коли дивимося з дрона. */
+	/**
+	 * Модель свого дрона, яку пілот не має бачити: дрон поруч із камерою, коли дивимося з дрона від першої особи.
+	 * У F5 (вигляд ззаду чи спереду) модель видно — інакше дрон «зникав» для самого пілота.
+	 */
 	public static boolean isOwnDroneModel(Entity e, Entity camera) {
-		return camera != null && e != camera && DroneClient.isDrone(camera) && DroneClient.isDrone(e)
+		return camera != null && e != camera && net.minecraft.client.Minecraft.getInstance().options.getCameraType().isFirstPerson()
+				&& DroneClient.isDrone(camera) && DroneClient.isDrone(e)
 				&& !DroneClient.state(e).equals("idle") && e.distanceToSqr(camera) < 6.25;
 	}
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""3D-моделі ракетного комплексу для Altherra Drones: пускова установка (порожня й заряджена) і ракета в польоті.
+"""3D-моделі для Altherra Drones: пускова установка (порожня, з «Іскандером», з «Нептуном»), ракети й ППО «Гепард» і «Patriot».
 Текстури — ванільні. Запуск із кореня репозиторію: python3 tools/make_iskander_model.py"""
 import json
 import os
@@ -24,10 +24,14 @@ TEX = {
     "white": "minecraft:block/white_concrete",
     "gray": "minecraft:block/gray_concrete",
     "red": "minecraft:block/red_concrete",
+    "green": "minecraft:block/green_concrete",
+    "lime": "minecraft:block/lime_terracotta",
+    "cyan": "minecraft:block/cyan_terracotta",
+    "yellow": "minecraft:block/yellow_concrete",
 }
 
 
-def launcher(loaded):
+def launcher(loaded, neptune=False):
     """Вантажівка-пускова (довжина 2 блоки, перед — на північ), рама вертикально ззаду."""
     els = [
         cube([2, 4, -8], [14, 7, 24], "olive"),                 # рама шасі
@@ -41,7 +45,17 @@ def launcher(loaded):
     for z in (-6, 2, 12, 20):                                  # колеса
         els.append(cube([0, 0, z], [2, 4, z + 4], "dark"))
         els.append(cube([14, 0, z], [16, 4, z + 4], "dark"))
-    if loaded:                                                  # ракета на рамі
+    if neptune:                                                 # «Нептун» на рамі
+        els += [
+            cube([6.5, 10, 15], [9.5, 28, 18], "cyan"),
+            cube([7, 28, 15.5], [9, 30.5, 17.5], "gray"),
+            cube([7.6, 30.5, 16.1], [8.4, 31.5, 16.9], "dark"),
+            cube([3, 18, 16.1], [13, 22, 16.9], "gray"),        # крила
+            cube([5, 10, 16.1], [11, 12.5, 16.9], "gray"),      # хвостове оперення
+            cube([7.6, 10, 13], [8.4, 12.5, 20], "gray"),
+            cube([7, 14, 18], [9, 19, 19], "dark"),             # повітрозабірник
+        ]
+    elif loaded:                                                # ракета на рамі
         els += [
             cube([6.25, 10, 14.75], [9.75, 29, 18.25], "white"),
             cube([6.25, 20, 14.7], [9.75, 21, 18.3], "red"),
@@ -64,6 +78,58 @@ def missile():
         cube([3, 7.6, 15], [13, 8.4, 20], "gray"),             # стабілізатори
         cube([7.6, 3, 15], [8.4, 13, 20], "gray"),
     ]
+
+
+def neptune():
+    """Крилата ракета вздовж осі Z, ніс — на північ."""
+    return [
+        cube([6.5, 6.5, -9], [9.5, 9.5, 18], "cyan"),
+        cube([7, 7, -12], [9, 9, -9], "gray"),
+        cube([7.5, 7.5, -13], [8.5, 8.5, -12], "dark"),
+        cube([0, 7.6, 1], [16, 8.4, 6], "gray"),                # крила
+        cube([3.5, 7.6, 14], [12.5, 8.4, 18], "gray"),          # стабілізатори
+        cube([7.6, 9.5, 13], [8.4, 13.5, 18], "gray"),
+        cube([7, 5, 4], [9, 6.5, 12], "dark"),                  # повітрозабірник знизу
+        cube([7, 7, 18], [9, 9, 20], "dark"),                   # сопло
+        cube([6.45, 6.45, -3], [9.55, 9.55, -2], "yellow"),
+    ]
+
+
+def gepard():
+    """ППО ближньої дії: гусенична машина з баштою, двома стволами й радаром. Перед — на північ."""
+    els = [
+        cube([1.5, 2, -8], [14.5, 7, 22], "olive"),             # корпус
+        cube([0, 0, -7], [2, 4, 21], "dark"),                   # гусениці
+        cube([14, 0, -7], [16, 4, 21], "dark"),
+        cube([3.5, 7, 0], [12.5, 13, 12], "olive"),             # башта
+        cube([5, 13, 9], [11, 14, 11], "gray"),
+        cube([7.5, 14, 9.5], [8.5, 18, 10.5], "metal"),         # щогла радара
+        cube([4, 17, 9.75], [12, 21, 10.25], "metal", rotation={"angle": -22.5, "axis": "x", "origin": [8, 17, 10]}),  # радар
+        cube([1, 9, -6], [3.5, 12, 6], "olive"),                # бокові блоки гармат
+        cube([12.5, 9, -6], [15, 12, 6], "olive"),
+    ]
+    for x in (1.75, 13.25):                                     # стволи, задрані вгору
+        els.append(cube([x, 10, -16], [x + 1, 11, -6], "dark", rotation={"angle": 22.5, "axis": "x", "origin": [8, 10.5, -6]}))
+    return els
+
+
+def patriot():
+    """ППО дальньої дії: тягач і пускова з чотирма контейнерами під кутом. Перед — на північ."""
+    els = [
+        cube([2, 4, -8], [14, 7, 24], "olive"),                 # рама
+        cube([2, 7, -8], [14, 14, -2], "olive"),                # кабіна
+        cube([3, 9.5, -8.3], [13, 13, -8], "glass", faces=("north",)),
+        cube([3, 7, 0], [13, 9, 6], "gray"),                    # поворотна опора
+    ]
+    for z in (-6, 2, 14, 20):
+        els.append(cube([0, 0, z], [2, 4, z + 4], "dark"))
+        els.append(cube([14, 0, z], [16, 4, z + 4], "dark"))
+    rot = {"angle": -45, "axis": "x", "origin": [8, 8, 2]}     # корма контейнерів піднята
+    for x0 in (2.5, 8.25):                                      # 2×2 контейнери
+        for y0 in (8, 13.25):
+            els.append(cube([x0, y0, 2], [x0 + 5.25, y0 + 5, 22], "lime", rotation=rot))
+            els.append(cube([x0 + 0.5, y0 + 0.5, 22], [x0 + 4.75, y0 + 4.5, 22.2], "dark", rotation=rot, faces=("south",)))
+    return els
 
 
 DISPLAY_TRUCK = {
@@ -89,6 +155,10 @@ models = {
     "iskander_launcher": (launcher(False), DISPLAY_TRUCK),
     "iskander_launcher_loaded": (launcher(True), DISPLAY_TRUCK),
     "iskander_missile": (missile(), DISPLAY_MISSILE),
+    "iskander_launcher_neptune": (launcher(False, True), DISPLAY_TRUCK),
+    "neptune_missile": (neptune(), DISPLAY_MISSILE),
+    "ad_gepard": (gepard(), DISPLAY_TRUCK),
+    "ad_patriot": (patriot(), DISPLAY_TRUCK),
 }
 os.makedirs(f"{ASSETS}/models/item", exist_ok=True)
 os.makedirs(f"{ASSETS}/items", exist_ok=True)
