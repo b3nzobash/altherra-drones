@@ -114,6 +114,12 @@ final class DroneFx {
 			g.fill(w - i - 1, i, w - i, h - i, a);
 		}
 
+		// Сила перешкод: легкі завжди, з ~110 блоків від пілота наростають, за 180 — зв'язку немає.
+		double dist = mc.player != null ? cam.position().distanceTo(mc.player.position()) : 0;
+		float noise = (float) Math.max(0.06, Math.min(1.0, (dist - 110) / 70.0));
+		boolean lost = dist > 180;
+		interference(g, w, h, lost ? 1f : noise);
+
 		int white = 0xFFE8FFF0;
 		// Кутові рамки кадру.
 		int m = 16, len = 18;
@@ -142,6 +148,47 @@ final class DroneFx {
 		g.text(font, alt, m + 6, h - m - 30, white, true);
 		g.text(font, spd, m + 6, h - m - 18, white, true);
 		g.text(font, hdg, w - m - 6 - font.width(hdg), h - m - 18, white, true);
+
+		// Сигнал: смужки, як у пульта.
+		int bars = lost ? 0 : (int) Math.ceil((1 - noise) * 5);
+		int bx = w - m - 6 - 5 * 5, by = m + 22;
+		for (int i = 0; i < 5; i++) {
+			int bh = 3 + i * 2;
+			g.fill(bx + i * 5, by + 11 - bh, bx + i * 5 + 3, by + 11, i < bars ? white : 0x60FFFFFF);
+		}
+		g.text(font, "RSSI", bx - font.width("RSSI") - 4, by + 3, bars <= 1 ? 0xFFFF5555 : white, true);
+		if (lost && (t / 300) % 2 == 0) {
+			String ns = "NO SIGNAL";
+			g.text(font, ns, cx - font.width(ns) / 2, cy - 30, 0xFFFF4444, true);
+		}
+	}
+
+	private static final java.util.Random RNG = new java.util.Random();
+
+	/** Аналогові перешкоди: «сніг», рядки-зриви, мерехтіння. strength 0..1. */
+	private static void interference(GuiGraphicsExtractor g, int w, int h, float strength) {
+		int specks = (int) (strength * strength * 900) + 40;
+		for (int i = 0; i < specks; i++) {
+			int x = RNG.nextInt(w), y = RNG.nextInt(h), s = 1 + RNG.nextInt(strength > 0.5f ? 3 : 2);
+			int v = 140 + RNG.nextInt(116);
+			int a = (int) (40 + strength * 150 * RNG.nextFloat());
+			g.fill(x, y, x + s, y + 1, (a << 24) | (v << 16) | (v << 8) | v);
+		}
+		int tears = (int) (strength * 14) + (RNG.nextInt(30) == 0 ? 1 : 0);
+		for (int i = 0; i < tears; i++) {
+			int y = RNG.nextInt(h), th = 1 + RNG.nextInt(strength > 0.6f ? 6 : 2);
+			int a = (int) (30 + strength * 120);
+			g.fill(0, y, w, y + th, (a << 24) | (RNG.nextBoolean() ? 0xFFFFFF : 0x101010));
+		}
+		if (strength > 0.55f && RNG.nextFloat() < strength * 0.25f) {
+			g.fill(0, 0, w, h, ((int) (strength * 110) << 24) | 0x9A9A9A); // кадр «згорів»
+		}
+		if (strength >= 1f) {
+			for (int i = 0; i < 2500; i++) { // суцільний «сніг» — зв'язку немає
+				int x = RNG.nextInt(w), y = RNG.nextInt(h), v = RNG.nextInt(256);
+				g.fill(x, y, x + 2, y + 2, 0xE0000000 | (v << 16) | (v << 8) | v);
+			}
+		}
 	}
 
 	private static String heading(float yaw) {
