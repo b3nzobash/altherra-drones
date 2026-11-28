@@ -67,14 +67,23 @@ final class DroneClient {
 		return Component.literal(text).withStyle(st -> st.withItalic(false).withColor(color));
 	}
 
-	/** Дрон, що летить (поставлений на землю сервер позначає станом «idle» — він не дзижчить). */
-	static boolean isFlying(Entity e) {
-		if (!isDrone(e)) return false;
+	/** Стан дрона, який сервер кладе в предмет моделі: idle, model, eye (або порожньо — старий сервер). */
+	static String state(Entity e) {
+		if (!isDrone(e)) return "";
 		var data = ((Display.ItemDisplay) e).getItemStack().get(DataComponents.CUSTOM_DATA);
-		if (data == null) return true;
-		CompoundTag idle = new CompoundTag();
-		idle.putString("altherra_drone_state", "idle");
-		return !data.matchedBy(idle);
+		if (data == null) return "";
+		for (String st : new String[]{"idle", "model", "eye"}) {
+			CompoundTag want = new CompoundTag();
+			want.putString("altherra_drone_state", st);
+			if (data.matchedBy(want)) return st;
+		}
+		return "";
+	}
+
+	/** Від чого грає звук моторів: від «ока» дрона в польоті (зі старим сервером — від будь-якої моделі не на землі). */
+	static boolean isMotorSource(Entity e) {
+		String st = state(e);
+		return st.equals("eye") || (isDrone(e) && st.isEmpty());
 	}
 
 	/** Чи це дрон Altherra (сервер показує його як предметний дисплей з моделлю altherra:fpv_drone…). */

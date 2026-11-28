@@ -5,6 +5,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.extract.LevelExtractor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Гра не малює власного гравця, коли камера не на ньому. Поки дивишся з дрона, своє тіло на місці пілота має бути видно.
@@ -12,6 +14,13 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(LevelExtractor.class)
 abstract class LevelExtractorMixin {
+	/** Модель власного дрона пілот не бачить — інакше вона навколо камери закриває огляд. */
+	@Inject(method = "isEntityVisible", at = @At("HEAD"), cancellable = true)
+	private void altherra$hideOwnDrone(net.minecraft.world.entity.Entity entity, net.minecraft.client.renderer.culling.Frustum frustum,
+			double x, double y, double z, float partialTick, long time, CallbackInfoReturnable<Boolean> cir) {
+		if (ua.altherra.drones.DroneClientHook.isOwnDroneModel(entity, Minecraft.getInstance().getCameraEntity())) cir.setReturnValue(false);
+	}
+
 	@ModifyExpressionValue(method = "extractVisibleEntities", at = @At(value = "CONSTANT", args = "classValue=net/minecraft/client/player/LocalPlayer"))
 	private boolean altherra$showPilotBody(boolean isLocalPlayer) {
 		return isLocalPlayer && !ua.altherra.drones.DroneClientHook.isDrone(Minecraft.getInstance().getCameraEntity());
