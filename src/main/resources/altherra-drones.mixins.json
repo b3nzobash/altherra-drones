@@ -2,6 +2,6 @@
   "required": true,
   "package": "ua.altherra.drones.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["CameraMixin", "EntityRenderDispatcherMixin"],
+  "client": ["CameraMixin", "GameRendererMixin", "LevelExtractorMixin"],
   "injectors": { "defaultRequire": 1 }
 }

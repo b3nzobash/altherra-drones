@@ -114,10 +114,10 @@ final class DroneFx {
 			g.fill(w - i - 1, i, w - i, h - i, a);
 		}
 
-		// Сила перешкод: легкі завжди, з ~110 блоків від пілота наростають, за 180 — зв'язку немає.
+		// Сила перешкод: легкі завжди, з ~110 блоків від пілота наростають; біля 195 — майже суцільний «сніг».
 		double dist = mc.player != null ? cam.position().distanceTo(mc.player.position()) : 0;
-		float noise = (float) Math.max(0.06, Math.min(1.0, (dist - 110) / 70.0));
-		boolean lost = dist > 180;
+		float noise = (float) Math.max(0.06, Math.min(1.0, Math.pow(Math.max(0, dist - 110) / 85.0, 1.3)));
+		boolean lost = dist > 195;
 		interference(g, w, h, lost ? 1f : noise);
 
 		int white = 0xFFE8FFF0;
