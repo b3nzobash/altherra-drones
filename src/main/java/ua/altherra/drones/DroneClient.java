@@ -68,7 +68,7 @@ final class DroneClient {
 				item("patriot_missile", "Ракета-перехоплювач PAC-3", ChatFormatting.AQUA, "altherra:patriot_missile",
 						List.of("Боєкомплект для ППО «Patriot»", "ПКМ по комплексу — зарядити (до 4)")),
 				aimable(item("javelin", "Javelin", ChatFormatting.GOLD, "altherra:javelin",
-						List.of("Режим: самонаведення", "Затисни ПКМ — навести, ЛКМ — пуск, коли ціль захоплено", "Shift+ПКМ — змінити режим",
+						List.of("Режим: самонаведення", "Затисни ПКМ — навести, ЛКМ — пуск (без повного захоплення — з розкидом)", "R — змінити режим (клавішу можна змінити в керуванні)",
 								"Потрібні ракети Javelin, перезарядка 4 с", "Атака згори. Знищує установки, ППО й дрони"))),
 				stackable(item("javelin_ammo", "Ракета Javelin", ChatFormatting.GOLD, "altherra:javelin_missile",
 						List.of("Боєкомплект для Javelin", "Пускова бере її з інвентаря сама")), 4));

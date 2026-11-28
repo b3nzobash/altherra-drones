@@ -106,8 +106,13 @@ public final class JavelinFx {
 		var font = mc.font;
 		String top = "JAVELIN  ·  TOP ATTACK";
 		g.text(font, top, cx - font.width(top) / 2, cy - by - 14, green, false);
-		String status = searching ? "НАВЕДИ НА ЦІЛЬ" : locked ? "ЦІЛЬ ЗАХОПЛЕНО — ЛКМ, ПУСК" : "ЗАХОПЛЕННЯ " + (int) (k * 100) + "%";
+		boolean reload = mc.player.getCooldowns().isOnCooldown(mc.player.getUseItem());
+		String status = reload ? "ПЕРЕЗАРЯДКА" : searching ? "НАВЕДИ НА ЦІЛЬ" : locked ? "ЦІЛЬ ЗАХОПЛЕНО — ЛКМ, ПУСК" : "ЗАХОПЛЕННЯ " + (int) (k * 100) + "%";
 		g.text(font, status, cx - font.width(status) / 2, cy + by + 6, locked ? 0xFFFFFFFF : green, false);
+		if (!locked && !reload) {
+			String hint = "ЛКМ — пуск з розкидом";
+			g.text(font, hint, cx - font.width(hint) / 2, cy + by + 18, dim, false);
+		}
 	}
 
 	private static void frame(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int th, int color) {

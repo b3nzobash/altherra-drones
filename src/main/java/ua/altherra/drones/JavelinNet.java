@@ -32,6 +32,20 @@ final class JavelinNet {
 		}
 	}
 
+	record Mode() implements CustomPacketPayload {
+		static final Type<Mode> TYPE = new Type<>(Identifier.fromNamespaceAndPath("altherra", "javelin_mode"));
+		static final StreamCodec<ByteBuf, Mode> CODEC = StreamCodec.unit(new Mode());
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
+	/** Клавіша «змінити режим Javelin» (за замовчуванням R; змінюється в «Керуванні»). */
+	static final net.minecraft.client.KeyMapping MODE_KEY = new net.minecraft.client.KeyMapping("key.altherra.javelin_mode",
+			82 /* GLFW_KEY_R */, net.minecraft.client.KeyMapping.Category.register(Identifier.fromNamespaceAndPath("altherra", "altherra")));
+
 	record Lock(byte state, float progress) implements CustomPacketPayload {
 		static final Type<Lock> TYPE = new Type<>(Identifier.fromNamespaceAndPath("altherra", "javelin_lock"));
 		static final StreamCodec<ByteBuf, Lock> CODEC = StreamCodec.composite(ByteBufCodecs.BYTE, Lock::state, ByteBufCodecs.FLOAT, Lock::progress, Lock::new);
@@ -44,12 +58,22 @@ final class JavelinNet {
 
 	static void register() {
 		PayloadTypeRegistry.serverboundPlay().register(Fire.TYPE, Fire.CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(Mode.TYPE, Mode.CODEC);
+		net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(MODE_KEY);
 		PayloadTypeRegistry.clientboundPlay().register(Lock.TYPE, Lock.CODEC);
 		ClientPlayNetworking.registerGlobalReceiver(Lock.TYPE, (payload, ctx) -> {
 			state = payload.state();
 			progress = payload.progress();
 		});
 		// ЛКМ під час наведення — «пуск». Забираємо клік раніше за гру (вона його однаково проігнорувала б).
+		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			while (MODE_KEY.consumeClick()) {
+				if (mc.player != null && (JavelinFx.isJavelin(mc.player.getMainHandItem()) || JavelinFx.isJavelin(mc.player.getOffhandItem()))
+						&& ClientPlayNetworking.canSend(Mode.TYPE)) {
+					ClientPlayNetworking.send(new Mode());
+				}
+			}
+		});
 		ClientTickEvents.START_CLIENT_TICK.register(mc -> {
 			if (mc.player == null || !JavelinFx.aiming(mc.player)) {
 				if (mc.player == null || !mc.player.isUsingItem()) state = 0;
