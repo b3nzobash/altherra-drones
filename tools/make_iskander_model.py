@@ -182,6 +182,16 @@ DISPLAY_TUBE = {
 }
 
 
+# Javelin у прицілі (затиснуто ПКМ): труба на плечі, ближче до центру й вище — «готове положення».
+DISPLAY_TUBE_AIM = dict(DISPLAY_TUBE)
+DISPLAY_TUBE_AIM.update({
+    "firstperson_righthand": {"rotation": [0, 0, 0], "translation": [-7, 7, 1], "scale": [0.65, 0.65, 0.65]},
+    "firstperson_lefthand": {"rotation": [0, 0, 0], "translation": [7, 7, 1], "scale": [0.65, 0.65, 0.65]},
+    "thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 8, 4], "scale": [0.6, 0.6, 0.6]},
+    "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 8, 4], "scale": [0.6, 0.6, 0.6]},
+})
+
+
 DISPLAY_TRUCK = {
     "gui": {"rotation": [30, 225, 0], "translation": [0, -2, 0], "scale": [0.4, 0.4, 0.4]},
     "ground": {"translation": [0, 2, 0], "scale": [0.3, 0.3, 0.3]},
@@ -211,6 +221,7 @@ models = {
     "ad_patriot": (patriot(), DISPLAY_TRUCK),
     "patriot_missile": (pac3(), DISPLAY_MISSILE),
     "javelin": (javelin_tube(), DISPLAY_TUBE),
+    "javelin_aim": (javelin_tube(), DISPLAY_TUBE_AIM),
     "javelin_missile": (javelin_missile(), DISPLAY_MISSILE),
 }
 os.makedirs(f"{ASSETS}/models/item", exist_ok=True)
@@ -220,4 +231,11 @@ for name, (els, display) in models.items():
         json.dump({"textures": TEX, "elements": els, "display": display}, f, indent=1)
     with open(f"{ASSETS}/items/{name}.json", "w") as f:
         json.dump({"model": {"type": "minecraft:model", "model": f"altherra:item/{name}"}}, f, indent=1)
+# Javelin: поки використовується (ПКМ) — модель «у прицілі».
+with open(f"{ASSETS}/items/javelin.json", "w") as f:
+    json.dump({"model": {"type": "minecraft:condition", "property": "minecraft:using_item",
+                         "on_true": {"type": "minecraft:model", "model": "altherra:item/javelin_aim"},
+                         "on_false": {"type": "minecraft:model", "model": "altherra:item/javelin"}}}, f, indent=1)
+if os.path.exists(f"{ASSETS}/items/javelin_aim.json"):
+    os.remove(f"{ASSETS}/items/javelin_aim.json")
 print("ok")

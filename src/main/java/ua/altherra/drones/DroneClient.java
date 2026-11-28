@@ -67,9 +67,17 @@ final class DroneClient {
 								"Магазин: 4 ракети PAC-3 (ПКМ ракетою — зарядити)", "ПКМ по блоку — поставити, ЛКМ — забрати")),
 				item("patriot_missile", "Ракета-перехоплювач PAC-3", ChatFormatting.AQUA, "altherra:patriot_missile",
 						List.of("Боєкомплект для ППО «Patriot»", "ПКМ по комплексу — зарядити (до 4)")),
-				item("javelin", "Javelin", ChatFormatting.GOLD, "altherra:javelin",
-						List.of("Режим: самонаведення", "ПКМ і тримай приціл на цілі 1,5 с (до 250 блоків)", "Shift+ПКМ — змінити режим",
-								"Атака згори. Знищує установки, ППО й дрони")));
+				aimable(item("javelin", "Javelin", ChatFormatting.GOLD, "altherra:javelin",
+						List.of("Режим: самонаведення", "Затисни ПКМ і тримай приціл на цілі 1,5 с (до 250 блоків)", "Shift+ПКМ — змінити режим",
+								"Атака згори. Знищує установки, ППО й дрони"))));
+	}
+
+	/** Javelin піднімається до плеча, поки тримаєш ПКМ (як на сервері — Javelin.ensureAimable). */
+	private static ItemStack aimable(ItemStack s) {
+		s.set(DataComponents.CONSUMABLE, new net.minecraft.world.item.component.Consumable(3600f, net.minecraft.world.item.ItemUseAnimation.SPYGLASS,
+				net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(net.minecraft.sounds.SoundEvents.EMPTY), false, List.of()));
+		s.set(DataComponents.USE_EFFECTS, new net.minecraft.world.item.component.UseEffects(false, true, 0.5f));
+		return s;
 	}
 
 	private static ItemStack item(String kind, String name, ChatFormatting color, String model, List<String> lore) {

@@ -1,6 +1,14 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "altherra:item/javelin"
+  "type": "minecraft:condition",
+  "property": "minecraft:using_item",
+  "on_true": {
+   "type": "minecraft:model",
+   "model": "altherra:item/javelin_aim"
+  },
+  "on_false": {
+   "type": "minecraft:model",
+   "model": "altherra:item/javelin"
+  }
  }
 }
