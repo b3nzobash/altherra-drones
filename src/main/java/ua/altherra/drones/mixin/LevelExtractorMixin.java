@@ -18,7 +18,11 @@ abstract class LevelExtractorMixin {
 	@Inject(method = "isEntityVisible", at = @At("HEAD"), cancellable = true)
 	private void altherra$hideOwnDrone(net.minecraft.world.entity.Entity entity, net.minecraft.client.renderer.culling.Frustum frustum,
 			double x, double y, double z, float partialTick, long time, CallbackInfoReturnable<Boolean> cir) {
-		if (ua.altherra.drones.DroneClientHook.isOwnDroneModel(entity, Minecraft.getInstance().getCameraEntity())) cir.setReturnValue(false);
+		Minecraft mc = Minecraft.getInstance();
+		if (ua.altherra.drones.DroneClientHook.isOwnDroneModel(entity, mc.getCameraEntity())) cir.setReturnValue(false);
+		// У прицілі Javelin своє тіло з трубою не малюємо: моди на кшталт First-person Model показують його від першої особи,
+		// і піднята до ока рука закриває пів екрана.
+		else if (entity == mc.player && mc.options.getCameraType().isFirstPerson() && ua.altherra.drones.JavelinFx.aiming(mc.player)) cir.setReturnValue(false);
 	}
 
 	@ModifyExpressionValue(method = "extractVisibleEntities", at = @At(value = "CONSTANT", args = "classValue=net/minecraft/client/player/LocalPlayer"))
