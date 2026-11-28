@@ -26,6 +26,37 @@ public final class JavelinFx {
 
 	static void register() {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath("altherra", "javelin_sight"), JavelinFx::sight);
+		hideFirstPersonModel();
+	}
+
+	/**
+	 * Мод First-person Model малює від першої особи власне тіло з предметом у руці — у прицілі піднята труба закриває
+	 * пів екрана. У нього є API «не вмикатися зараз» (ActivationHandler): реєструємо обробник через рефлексію,
+	 * щоб наш мод від нього не залежав і без нього працював як звичайно.
+	 */
+	private static void hideFirstPersonModel() {
+		if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("firstperson")) return;
+		try {
+			Class<?> handler = Class.forName("dev.tr7zw.firstperson.api.ActivationHandler");
+			Object proxy = java.lang.reflect.Proxy.newProxyInstance(JavelinFx.class.getClassLoader(), new Class<?>[]{handler}, (obj, method, args) -> {
+				switch (method.getName()) {
+					case "preventFirstperson":
+						Minecraft mc = Minecraft.getInstance();
+						return mc.player != null && aiming(mc.player);
+					case "hashCode":
+						return System.identityHashCode(obj);
+					case "equals":
+						return obj == args[0];
+					case "toString":
+						return "AltherraJavelinSight";
+					default:
+						return null;
+				}
+			});
+			Class.forName("dev.tr7zw.firstperson.api.FirstPersonAPI").getMethod("registerPlayerHandler", Object.class).invoke(null, proxy);
+		} catch (ReflectiveOperationException | LinkageError e) {
+			org.slf4j.LoggerFactory.getLogger("altherra-drones").warn("First-person Model: не вдалося підключитися ({})", e.toString());
+		}
 	}
 
 	static boolean isJavelin(ItemStack s) {
