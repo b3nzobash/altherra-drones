@@ -28,11 +28,15 @@ final class DroneClient {
 	}
 
 	static void register() {
-		if (oldClientHasDrones()) return;
 		ResourceKey<CreativeModeTab> tools = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("tools_and_utilities"));
-		CreativeModeTabEvents.modifyOutputEvent(tools).register(out -> {
+		if (!oldClientHasDrones()) CreativeModeTabEvents.modifyOutputEvent(tools).register(out -> {
 			out.accept(stack(false), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 			out.accept(stack(true), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+		});
+		// Ракетний комплекс «Іскандер»: частини, готова установка й ракета.
+		ResourceKey<CreativeModeTab> combat = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("combat"));
+		CreativeModeTabEvents.modifyOutputEvent(combat).register(out -> {
+			for (ItemStack st : iskanderItems()) out.accept(st, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 		});
 	}
 
@@ -41,6 +45,31 @@ final class DroneClient {
 		return net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("altherra-client")
 				.map(m -> m.getMetadata().getVersion().getFriendlyString().startsWith("1.6."))
 				.orElse(false);
+	}
+
+	/** Предмети комплексу — ті самі, що дають рецепти на сервері (data/altherra/recipe/iskander_*.json). */
+	static List<ItemStack> iskanderItems() {
+		String part = "Частина пускової установки «Іскандер»";
+		return List.of(
+				item("iskander_chassis", "Шасі пускової установки", ChatFormatting.GOLD, "minecraft:minecart", List.of(part)),
+				item("iskander_rail", "Пускова рама", ChatFormatting.GOLD, "minecraft:piston", List.of(part)),
+				item("iskander_guidance", "Блок наведення", ChatFormatting.GOLD, "minecraft:recovery_compass", List.of(part)),
+				item("iskander_launcher", "Пускова установка «Іскандер»", ChatFormatting.RED, "altherra:iskander_launcher",
+						List.of("ПКМ по блоку — поставити", "ПКМ ракетою — зарядити, ПКМ — ввести ціль", "ЛКМ — забрати")),
+				item("iskander_missile", "Ракета «Іскандер»", ChatFormatting.RED, "altherra:iskander_missile",
+						List.of("Заряджається в пускову установку", "Дальність 30–1500 блоків")));
+	}
+
+	private static ItemStack item(String kind, String name, ChatFormatting color, String model, List<String> lore) {
+		ItemStack s = new ItemStack(Items.BREEZE_ROD);
+		s.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(st -> st.withItalic(false).withColor(color)));
+		s.set(DataComponents.LORE, new ItemLore(lore.stream().map(l -> line(l, ChatFormatting.GRAY)).toList()));
+		s.set(DataComponents.MAX_STACK_SIZE, 1);
+		CompoundTag tag = new CompoundTag();
+		tag.putString("altherra", kind);
+		s.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+		s.set(DataComponents.ITEM_MODEL, Identifier.parse(model));
+		return s;
 	}
 
 	/** Той самий предмет, що дає рецепт на сервері (data/altherra/recipe/fpv_drone*.json). */

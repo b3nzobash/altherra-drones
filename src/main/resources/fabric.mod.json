@@ -3,8 +3,10 @@
   "id": "altherra-drones",
   "version": "${version}",
   "name": "Altherra Drones",
-  "description": "FPV-дрони сервера Altherra на клієнті: 3D-модель (звичайний і з ТНТ), звук моторів, екранна інформація як у FPV-окулярах, плавна камера з дрона. Сам політ — на сервері Altherra.",
-  "authors": ["Altherra"],
+  "description": "Клієнтська частина бойової техніки сервера Altherra: FPV-дрони (модель, звук, FPV-картинка, плавна камера) і ракетний комплекс «Іскандер» (3D-моделі, предмети в креативі). Сама логіка — на сервері Altherra.",
+  "authors": [
+    "Altherra"
+  ],
   "contact": {
     "homepage": "https://altherra.com.ua",
     "sources": "https://github.com/b3nzobash/altherra-drones",
@@ -14,9 +16,13 @@
   "icon": "assets/altherra-drones/icon.png",
   "environment": "client",
   "entrypoints": {
-    "client": ["ua.altherra.drones.AltherraDrones"]
+    "client": [
+      "ua.altherra.drones.AltherraDrones"
+    ]
   },
-  "mixins": ["altherra-drones.mixins.json"],
+  "mixins": [
+    "altherra-drones.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.20.0",
     "minecraft": "~26.3",
