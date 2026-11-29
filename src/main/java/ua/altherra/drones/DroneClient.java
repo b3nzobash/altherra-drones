@@ -66,7 +66,7 @@ final class DroneClient {
 				item("telegraph", "Телеграфний апарат", ChatFormatting.GOLD, "altherra:telegraph",
 						List.of("Став поруч із мідним ланцюгом — це лінія", "ПКМ папером — телеграма на всі апарати лінії",
 								"ПКМ — скринька з телеграмами. Перейменуй на ковадлі — назва станції")),
-				stackable(item("telegraph_tap", "Телеграфний відвід", ChatFormatting.DARK_AQUA, "minecraft:tripwire_hook",
+				stackable(item("telegraph_tap", "Телеграфний відвід", ChatFormatting.DARK_AQUA, "altherra:telegraph_tap",
 						List.of("ПКМ по мідному ланцюгу чужої лінії — підключитися", "Мовчки збирає копії всіх телеграм лінії", "ПКМ по відводу — прочитане, ЛКМ — зняти")), 4));
 	}
 

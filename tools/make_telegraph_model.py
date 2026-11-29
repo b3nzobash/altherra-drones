@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""3D-модель телеграфного апарата для Altherra Drones: дерев'яна основа, ключ Морзе, мідні котушки, рулон стрічки.
+"""3D-моделі телеграфа для Altherra Drones: апарат (дерев'яна основа, ключ Морзе, мідні котушки, рулон стрічки) і відвід.
 Текстури — ванільні. Запуск із кореня репозиторію: python3 tools/make_telegraph_model.py"""
 import json
 
@@ -49,4 +49,29 @@ with open(f"{ASSETS}/models/item/telegraph.json", "w") as f:
     json.dump({"textures": TEX, "elements": els, "display": display}, f, indent=1)
 with open(f"{ASSETS}/items/telegraph.json", "w") as f:
     json.dump({"model": {"type": "minecraft:model", "model": "altherra:item/telegraph"}}, f, indent=1)
+# Відвід: мідний затискач навколо ланцюга (центр моделі = центр блока ланцюга), коробочка з котушкою й провід.
+TAP_TEX = {
+    "particle": "minecraft:block/copper_block",
+    "copper": "minecraft:block/copper_block",
+    "box": "minecraft:block/black_concrete",
+    "coil": "minecraft:block/cut_copper",
+    "wire": "minecraft:block/red_concrete",
+    "screw": "minecraft:block/iron_block",
+}
+tap = [
+    cube([6, 5.5, 6], [10, 6.5, 10], "copper"),      # нижня щелепа
+    cube([6, 9.5, 6], [10, 10.5, 10], "copper"),     # верхня щелепа
+    cube([9.5, 5.5, 7], [10.5, 10.5, 9], "copper"),  # скоба
+    cube([9.7, 7.5, 7.5], [10.7, 8.5, 8.5], "screw"),
+    cube([10.5, 6, 6.5], [13.5, 10, 9.5], "box"),    # коробочка
+    cube([11, 7, 9.5], [13, 9, 10.2], "coil"),       # котушка
+    cube([13.5, 7.6, 7.6], [15.5, 8.4, 8.4], "wire"),  # відвідний провід
+]
+tap_display = dict(display)
+tap_display["gui"] = {"rotation": [30, 225, 0], "translation": [-2, 0, 0], "scale": [1.3, 1.3, 1.3]}
+tap_display["ground"] = {"translation": [0, 2, 0], "scale": [0.6, 0.6, 0.6]}
+with open(f"{ASSETS}/models/item/telegraph_tap.json", "w") as f:
+    json.dump({"textures": TAP_TEX, "elements": tap, "display": tap_display}, f, indent=1)
+with open(f"{ASSETS}/items/telegraph_tap.json", "w") as f:
+    json.dump({"model": {"type": "minecraft:model", "model": "altherra:item/telegraph_tap"}}, f, indent=1)
 print("ok")
