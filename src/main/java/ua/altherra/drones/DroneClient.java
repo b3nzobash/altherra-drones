@@ -51,7 +51,7 @@ final class DroneClient {
 				.orElse(false);
 	}
 
-	/** Предмети пошти — ті самі, що дає сервер (data/altherra/recipe/pigeon_egg, dovecote, cipher.json). */
+	/** Пошта й телеграф — ті самі предмети, що дає сервер (data/altherra/recipe/pigeon_egg, dovecote, cipher, telegraph*.json). */
 	static List<ItemStack> mailItems() {
 		return List.of(
 				stackable(item("pigeon_egg", "Яйце голуба", ChatFormatting.WHITE, "minecraft:egg",
@@ -62,7 +62,12 @@ final class DroneClient {
 						List.of("ПКМ по блоку — поставити. Сюди прилітають листи", "Сам виводить голубів: раз на 10 хв, до 4 у скриньці",
 								"Перейменуй на ковадлі — і пиши на цю назву", "ПКМ — скринька, ЛКМ — забрати (лише власнику)")),
 				item("cipher", "Чистий шифр", ChatFormatting.AQUA, "minecraft:tripwire_hook",
-						List.of("ПКМ — отримати свій номер шифру", "Копія: ПКМ шифром, папір у лівій руці")));
+						List.of("ПКМ — отримати свій номер шифру", "Копія: ПКМ шифром, папір у лівій руці")),
+				item("telegraph", "Телеграфний апарат", ChatFormatting.GOLD, "altherra:telegraph",
+						List.of("Став поруч із мідним ланцюгом — це лінія", "ПКМ папером — телеграма на всі апарати лінії",
+								"ПКМ — скринька з телеграмами. Перейменуй на ковадлі — назва станції")),
+				stackable(item("telegraph_tap", "Телеграфний відвід", ChatFormatting.DARK_AQUA, "minecraft:tripwire_hook",
+						List.of("ПКМ по мідному ланцюгу чужої лінії — підключитися", "Мовчки збирає копії всіх телеграм лінії", "ПКМ по відводу — прочитане, ЛКМ — зняти")), 4));
 	}
 
 	/** Ракетна техніка й ППО — ті самі предмети, що дають рецепти на сервері (data/altherra/recipe/iskander_*, neptune_*, ad_*.json). */
