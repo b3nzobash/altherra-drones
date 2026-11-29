@@ -38,5 +38,21 @@
     "attenuation_distance": 20
    }
   ]
+ },
+ "telegraph.dot": {
+  "sounds": [
+   {
+    "name": "altherra:telegraph_dot",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "telegraph.dash": {
+  "sounds": [
+   {
+    "name": "altherra:telegraph_dash",
+    "attenuation_distance": 16
+   }
+  ]
  }
 }
