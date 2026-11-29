@@ -20,6 +20,9 @@ import net.minecraft.world.item.component.CustomData;
 public final class JavelinFx {
 	/** Скільки тіків триває захоплення на сервері (Javelin.LOCK_TICKS). */
 	private static final int LOCK_TICKS = 30;
+	/** Зона фокусу в градусах (Javelin.FOCUS_CONE на сервері). */
+	private static final double FOCUS_CONE = 7.0;
+	private static double boxX, boxY;
 
 	private JavelinFx() {
 	}
@@ -120,15 +123,44 @@ public final class JavelinFx {
 		g.fill(cx, cy + gap, cx + 1, h - edge, dim);
 		g.fill(cx - 1, cy - 1, cx + 2, cy + 2, green);
 
-		// Рамка захоплення: стискається під час захоплення, блимає; захоплено — суцільна й товстіша.
+		// Зона фокусу: поки ціль у ній, рамка сама її веде (той самий кут, що на сервері — Javelin.FOCUS_CONE).
+		var cam = mc.gameRenderer.mainCamera();
+		double scale = (h / 2.0) / Math.tan(Math.toRadians(cam.getFov()) / 2);
+		int zone = (int) Math.max(40, Math.min(Math.min(w, h) / 2.0 - edge, Math.tan(Math.toRadians(FOCUS_CONE)) * scale));
+
+		// Рамка захоплення: стискається під час захоплення, блимає; захоплено — суцільна й товстіша. Стоїть на цілі.
+		double fx = cx, fy = cy;
+		if (JavelinNet.hasTarget && !searching) {
+			var pos = cam.position();
+			double dx = JavelinNet.tx - pos.x, dy = JavelinNet.ty - pos.y, dz = JavelinNet.tz - pos.z;
+			var f = cam.forwardVector();
+			var u = cam.upVector();
+			var l = cam.leftVector();
+			double zc = dx * f.x() + dy * f.y() + dz * f.z();
+			if (zc > 0.1) {
+				double xc = -(dx * l.x() + dy * l.y() + dz * l.z());
+				double yc = dx * u.x() + dy * u.y() + dz * u.z();
+				fx = cx + Math.max(-zone, Math.min(zone, xc / zc * scale));
+				fy = cy - Math.max(-zone, Math.min(zone, yc / zc * scale));
+			}
+		}
+		// Плавно: позиція з сервера приходить 20 разів на секунду, а кадрів більше.
+		boxX += (fx - boxX) * 0.35;
+		boxY += (fy - boxY) * 0.35;
+		if (searching) {
+			boxX = cx;
+			boxY = cy;
+		}
+		int bxC = (int) Math.round(boxX), byC = (int) Math.round(boxY);
 		int half = (int) (34 - 14 * k);
 		boolean show = !searching && (locked || (t / 3) % 2 == 0);
 		if (show) {
 			int th = locked ? 2 : 1;
-			frame(g, cx - half, cy - half * 3 / 4, cx + half, cy + half * 3 / 4, th, green);
+			frame(g, bxC - half, byC - half * 3 / 4, bxC + half, byC + half * 3 / 4, th, green);
+			if (bxC != cx || byC != cy) g.fill(bxC - 1, byC - 1, bxC + 2, byC + 2, green); // точка цілі
 		}
-		// Кутові дужки поля зору.
-		int bx = Math.min(w, h) / 3, by = bx * 3 / 4, len = 10;
+		// Кутові дужки — межа зони фокусу.
+		int bx = zone, by = zone, len = 10;
 		corner(g, cx - bx, cy - by, len, 1, 1, dim);
 		corner(g, cx + bx, cy - by, len, -1, 1, dim);
 		corner(g, cx - bx, cy + by, len, 1, -1, dim);

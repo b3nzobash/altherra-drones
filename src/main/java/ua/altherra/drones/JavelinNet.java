@@ -18,6 +18,9 @@ final class JavelinNet {
 	/** 0 — немає, 1 — захоплення, 2 — захоплено. */
 	static volatile int state;
 	static volatile float progress;
+	/** Де ціль (з сервера 2.22+): рамка в прицілі ходить за нею. */
+	static volatile boolean hasTarget;
+	static volatile double tx, ty, tz;
 
 	private JavelinNet() {
 	}
@@ -46,6 +49,18 @@ final class JavelinNet {
 	static final net.minecraft.client.KeyMapping MODE_KEY = new net.minecraft.client.KeyMapping("key.altherra.javelin_mode",
 			82 /* GLFW_KEY_R */, net.minecraft.client.KeyMapping.Category.register(Identifier.fromNamespaceAndPath("altherra", "altherra")));
 
+	record Track(byte state, float progress, boolean has, double x, double y, double z) implements CustomPacketPayload {
+		static final Type<Track> TYPE = new Type<>(Identifier.fromNamespaceAndPath("altherra", "javelin_track"));
+		static final StreamCodec<ByteBuf, Track> CODEC = StreamCodec.composite(
+				ByteBufCodecs.BYTE, Track::state, ByteBufCodecs.FLOAT, Track::progress, ByteBufCodecs.BOOL, Track::has,
+				ByteBufCodecs.DOUBLE, Track::x, ByteBufCodecs.DOUBLE, Track::y, ByteBufCodecs.DOUBLE, Track::z, Track::new);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
 	record Lock(byte state, float progress) implements CustomPacketPayload {
 		static final Type<Lock> TYPE = new Type<>(Identifier.fromNamespaceAndPath("altherra", "javelin_lock"));
 		static final StreamCodec<ByteBuf, Lock> CODEC = StreamCodec.composite(ByteBufCodecs.BYTE, Lock::state, ByteBufCodecs.FLOAT, Lock::progress, Lock::new);
@@ -61,6 +76,15 @@ final class JavelinNet {
 		PayloadTypeRegistry.serverboundPlay().register(Mode.TYPE, Mode.CODEC);
 		net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(MODE_KEY);
 		PayloadTypeRegistry.clientboundPlay().register(Lock.TYPE, Lock.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(Track.TYPE, Track.CODEC);
+		ClientPlayNetworking.registerGlobalReceiver(Track.TYPE, (payload, ctx) -> {
+			state = payload.state();
+			progress = payload.progress();
+			tx = payload.x();
+			ty = payload.y();
+			tz = payload.z();
+			hasTarget = payload.has();
+		});
 		ClientPlayNetworking.registerGlobalReceiver(Lock.TYPE, (payload, ctx) -> {
 			state = payload.state();
 			progress = payload.progress();
@@ -76,7 +100,10 @@ final class JavelinNet {
 		});
 		ClientTickEvents.START_CLIENT_TICK.register(mc -> {
 			if (mc.player == null || !JavelinFx.aiming(mc.player)) {
-				if (mc.player == null || !mc.player.isUsingItem()) state = 0;
+				if (mc.player == null || !mc.player.isUsingItem()) {
+					state = 0;
+					hasTarget = false;
+				}
 				return;
 			}
 			boolean clicked = false;
