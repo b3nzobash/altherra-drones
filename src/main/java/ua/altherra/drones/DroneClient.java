@@ -33,6 +33,10 @@ final class DroneClient {
 			out.accept(stack(false), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 			out.accept(stack(true), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 		});
+		// Голубина пошта (сервер — ua.altherra.server.Mail).
+		CreativeModeTabEvents.modifyOutputEvent(tools).register(out -> {
+			for (ItemStack st : mailItems()) out.accept(st, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+		});
 		// Ракетний комплекс «Іскандер»: частини, готова установка й ракета.
 		ResourceKey<CreativeModeTab> combat = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("combat"));
 		CreativeModeTabEvents.modifyOutputEvent(combat).register(out -> {
@@ -45,6 +49,20 @@ final class DroneClient {
 		return net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("altherra-client")
 				.map(m -> m.getMetadata().getVersion().getFriendlyString().startsWith("1.6."))
 				.orElse(false);
+	}
+
+	/** Предмети пошти — ті самі, що дає сервер (data/altherra/recipe/pigeon_egg, dovecote, cipher.json). */
+	static List<ItemStack> mailItems() {
+		return List.of(
+				stackable(item("pigeon_egg", "Яйце голуба", ChatFormatting.WHITE, "minecraft:egg",
+						List.of("Поклади в скриньку голубника — за 2 хв вилупиться голуб")), 16),
+				stackable(item("pigeon", "Поштовий голуб", ChatFormatting.WHITE, "altherra:pigeon",
+						List.of("ПКМ — написати й відправити лист чи посилку", "Летить над мапою — його можна підстрелити", "Важка посилка — летить повільніше")), 16),
+				item("dovecote", "Голубник", ChatFormatting.GOLD, "minecraft:beehive",
+						List.of("ПКМ по блоку — поставити. Сюди прилітають листи", "Сам виводить голубів: раз на 10 хв, до 4 у скриньці",
+								"Перейменуй на ковадлі — і пиши на цю назву", "ПКМ — скринька, ЛКМ — забрати (лише власнику)")),
+				item("cipher", "Чистий шифр", ChatFormatting.AQUA, "minecraft:tripwire_hook",
+						List.of("ПКМ — отримати свій номер шифру", "Копія: ПКМ шифром, папір у лівій руці")));
 	}
 
 	/** Ракетна техніка й ППО — ті самі предмети, що дають рецепти на сервері (data/altherra/recipe/iskander_*, neptune_*, ad_*.json). */

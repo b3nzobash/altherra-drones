@@ -1,5 +1,42 @@
 {
-  "drone.motor": {
-    "sounds": [{"name": "altherra:drone_motor", "stream": false, "attenuation_distance": 32}]
-  }
+ "drone.motor": {
+  "sounds": [
+   {
+    "name": "altherra:drone_motor",
+    "stream": false,
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "pigeon.coo": {
+  "sounds": [
+   {
+    "name": "altherra:pigeon_coo",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "altherra:pigeon_coo",
+    "pitch": 0.9,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "altherra:pigeon_coo",
+    "pitch": 1.1,
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "pigeon.flap": {
+  "sounds": [
+   {
+    "name": "altherra:pigeon_flap",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "altherra:pigeon_flap",
+    "pitch": 1.15,
+    "attenuation_distance": 20
+   }
+  ]
+ }
 }
