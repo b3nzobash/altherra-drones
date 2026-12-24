@@ -45,9 +45,10 @@ final class JavelinNet {
 		}
 	}
 
-	/** Клавіша «змінити режим Javelin» (за замовчуванням R; змінюється в «Керуванні»). */
-	static final net.minecraft.client.KeyMapping MODE_KEY = new net.minecraft.client.KeyMapping("key.altherra.javelin_mode",
-			82 /* GLFW_KEY_R */, net.minecraft.client.KeyMapping.Category.register(Identifier.fromNamespaceAndPath("altherra", "altherra")));
+	/** Клавіша «змінити режим Javelin» (за замовчуванням R; змінюється в «Керуванні»).
+	 * До 1.13.1 назва була javelin_mode, і в гравців збереглася помилкова «стрілка вгору», тому назва нова. */
+	static final net.minecraft.client.KeyMapping MODE_KEY = new net.minecraft.client.KeyMapping("key.altherra.javelin_switch",
+			com.mojang.blaze3d.platform.InputConstants.KEY_R, net.minecraft.client.KeyMapping.Category.register(Identifier.fromNamespaceAndPath("altherra", "altherra")));
 
 	record Track(byte state, float progress, boolean has, double x, double y, double z) implements CustomPacketPayload {
 		static final Type<Track> TYPE = new Type<>(Identifier.fromNamespaceAndPath("altherra", "javelin_track"));
